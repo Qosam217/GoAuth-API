@@ -10,7 +10,9 @@ import (
 type Container struct {
 	PermissionCache *cache.PermissionCache
 
-	AuthService *service.AuthService
+	AuthService       *service.AuthService
+	PermissionHandler *handler.PermissionHandler
+	RoleHandler       *handler.RoleHandler
 
 	AuthHandler *handler.AuthHandler
 	UserHandler *handler.UserHandler
@@ -28,18 +30,24 @@ func NewContainer(permCache *cache.PermissionCache) *Container {
 	productRepo := repository.NewProductRepository()
 	variantRepo := repository.NewVariantRepository()
 	orderRepo := repository.NewOrderRepository()
+	permissionRepo := repository.NewPermissionRepository()
+	authRepo := repository.NewAuthRepository()
+	roleRepo := repository.NewRoleRepository()
 
 	// services
-	authService := service.NewAuthService(userRepo)
+	authService := service.NewAuthService(userRepo, authRepo, roleRepo, permissionRepo)
 	categoryService := service.NewCategoryService(categoryRepo)
 	productService := service.NewProductService(productRepo, categoryRepo)
 	variantService := service.NewVariantService(variantRepo, productRepo)
 	orderService := service.NewOrderService(orderRepo, variantRepo)
-
+	permissionService := service.NewPermissionService(permissionRepo)
+	roleService := service.NewRoleService(roleRepo)
 	return &Container{
 		PermissionCache: permCache,
 
-		AuthService: authService,
+		AuthService:       authService,
+		PermissionHandler: handler.NewPermissionHandler(permissionService),
+		RoleHandler:       handler.NewRoleHandler(roleService),
 
 		AuthHandler: handler.NewAuthHandler(authService),
 		UserHandler: handler.NewUserHandler(),

@@ -15,8 +15,18 @@ type AuthService struct {
 	permissionRepo repository.PermissionRepository
 }
 
-func NewAuthService(userRepo repository.UserRepository) *AuthService {
-	return &AuthService{userRepo: userRepo}
+func NewAuthService(
+	userRepo repository.UserRepository,
+	authRepo repository.AuthRepository,
+	roleRepo repository.RoleRepository,
+	permissionRepo repository.PermissionRepository,
+) *AuthService {
+	return &AuthService{
+		userRepo:       userRepo,
+		authRepo:       authRepo,
+		roleRepo:       roleRepo,
+		permissionRepo: permissionRepo,
+	}
 }
 
 func (s *AuthService) Register(username, name, email, password string) error {

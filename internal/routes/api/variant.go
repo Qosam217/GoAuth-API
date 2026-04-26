@@ -1,4 +1,4 @@
-package routes
+package api
 
 import (
 	"goAuth/internal/bootstrap"
@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func registerVariantRoutes(r *gin.Engine, c *bootstrap.Container) {
+func RegisterVariantRoutes(r *gin.RouterGroup, c *bootstrap.Container) {
 	variant := r.Group("/variants")
 	{
 		variant.POST("",

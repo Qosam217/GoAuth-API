@@ -11,7 +11,7 @@ func NewAuthRepository() *authRepositoryImpl {
 	return &authRepositoryImpl{}
 }
 
-func (r *authRepositoryImpl) GetUserPermissions(userID int) ([]model.Permission, error) {
+func (r *authRepositoryImpl) GetUserPermissions(userID uint) ([]model.Permission, error) {
 	var user model.User
 
 	err := database.DB.

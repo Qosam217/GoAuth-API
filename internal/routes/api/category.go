@@ -1,4 +1,4 @@
-package routes
+package api
 
 import (
 	"goAuth/internal/bootstrap"
@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func registerCategoryRoutes(r *gin.Engine, c *bootstrap.Container) {
+func RegisterCategoryRoutes(r *gin.RouterGroup, c *bootstrap.Container) {
 	category := r.Group("/category")
 	{
 		category.POST("",

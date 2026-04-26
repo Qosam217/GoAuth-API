@@ -15,10 +15,16 @@ func (r *PermissionRepositoryImpl) Create(permission *model.Permission) error {
 	return database.DB.Create(permission).Error
 }
 
-func (r *PermissionRepositoryImpl) FindByName(name string) (model.Permission, error) {
+func (r *PermissionRepositoryImpl) FindById(id uint) (model.Permission, error) {
 	var permission model.Permission
-	err := database.DB.Where("name = ?", name).First(&permission).Error
+	err := database.DB.First(&permission, id).Error
 	return permission, err
+}
+
+func (r *PermissionRepositoryImpl) FindAll() ([]model.Permission, error) {
+	var permissions []model.Permission
+	err := database.DB.Find(&permissions).Error
+	return permissions, err
 }
 
 func (r *PermissionRepositoryImpl) Update(permission *model.Permission) error {

@@ -14,9 +14,9 @@ func RegisterRoutes(r *gin.Engine, c *bootstrap.Container) {
 	// route that not require authentication should be registered here
 	registerAuthRoutes(r, c)
 
-	// using /members as prefix for member routes
+	// using /profile as prefix for member routes
 	// route that require authentication should be registered here
-	registerMemberRoutes(r, c)
+	registerProfileRoutes(r, c)
 
 	// using /api as prefix for api routes
 	// route that require authentication and authorization should be registered here

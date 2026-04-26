@@ -1,4 +1,4 @@
-package routes
+package api
 
 import (
 	"goAuth/internal/bootstrap"
@@ -7,7 +7,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func registerProductRoutes(r *gin.Engine, c *bootstrap.Container) {
+func RegisterProductRoutes(r *gin.RouterGroup, c *bootstrap.Container) {
 	product := r.Group("/products")
 	{
 		product.POST("",
